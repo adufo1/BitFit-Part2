@@ -9,36 +9,15 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Today's entry"
+        android:text="BitFit"
         android:textSize="22sp"
         android:textStyle="bold" />
-
-    <EditText
-        android:id="@+id/etSleep"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:hint="Hours of sleep (example: 7.5)"
-        android:inputType="numberDecimal" />
-
-    <EditText
-        android:id="@+id/etWater"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Cups of water (example: 8)"
-        android:inputType="number" />
-
-    <Button
-        android:id="@+id/btnSave"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Save entry" />
 
     <TextView
         android:id="@+id/tvAverages"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="8dp"
         android:textSize="14sp" />
 
     <TextView
@@ -47,6 +26,13 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
         android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/btnAddEntry"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Add new entry" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvEntries"

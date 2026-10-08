@@ -1,15 +1,12 @@
 package com.example.healthtracker
 
+import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.healthtracker.databinding.ActivityMainBinding
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
-import java.util.Date
 import java.util.Locale
 import kotlin.math.abs
 
@@ -41,23 +38,8 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        binding.btnSave.setOnClickListener {
-            val sleep = binding.etSleep.text.toString().toDoubleOrNull()
-            val water = binding.etWater.text.toString().toIntOrNull()
-
-            if (sleep == null || water == null) {
-                Toast.makeText(this, "Enter both numbers first", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-            val today = SimpleDateFormat("MMM d, yyyy", Locale.getDefault()).format(Date())
-
-            lifecycleScope.launch(Dispatchers.IO) {
-                dao.insert(HealthEntry(date = today, sleepHours = sleep, waterCups = water))
-            }
-
-            binding.etSleep.text.clear()
-            binding.etWater.text.clear()
+        binding.btnAddEntry.setOnClickListener {
+            startActivity(Intent(this, CreateEntryActivity::class.java))
         }
     }
 
